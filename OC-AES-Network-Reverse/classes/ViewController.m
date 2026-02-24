@@ -34,32 +34,6 @@
     
     NSLog(@"准备加密的消息: '%@'", message);
     
-//    // AES 加密
-//    NSData *encryptedAES = [CryptoUtils aesEncrypt:message key:@"secretkey1234567" iv:@"1234567890123456"];
-//    if (encryptedAES) {
-//        NSLog(@"AES 加密成功，长度: %lu 字节", (unsigned long)encryptedAES.length);
-//        
-//        // 打印前 16 字节 hex 确认数据
-//        NSMutableString *hex = [NSMutableString string];
-//        const unsigned char *bytes = encryptedAES.bytes;
-//        for (NSUInteger i = 0; i < MIN(16, encryptedAES.length); i++) {
-//            [hex appendFormat:@"%02x ", bytes[i]];
-//        }
-//        NSLog(@"加密数据 hex (前16字节): %@", hex);
-//    } else {
-//        NSLog(@"AES 加密失败，返回 nil");
-//        return;
-//    }
-    
-    
-//    // 发送前再次确认
-//    if (encryptedAES.length == 0) {
-//        NSLog(@"警告: encryptedAES 长度为 0，不发送");
-//        return;
-//    }
-//    
-//    [self sendPostRequestWithData:encryptedAES url:@"http://192.168.0.104:5028/aes"];
-//    NSLog(@"encryptedAES 发送");
     NSData *encryptedData = [CryptoUtils aesEncrypt:message key:@"secretkey1234567"];
         if (encryptedData) {
             NSLog(@"加密后总长度 (IV + 密文): %lu 字节", (unsigned long)encryptedData.length);
