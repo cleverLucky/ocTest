@@ -9,6 +9,7 @@
 
 @interface ViewController : UIViewController
 
+@property (nonatomic, strong) UITextField *inputField;
+@property (nonatomic, strong) UIButton *sendButton;
 
 @end
-
