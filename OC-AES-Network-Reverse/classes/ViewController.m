@@ -8,6 +8,8 @@
 #import "ViewController.h"
 #import "CryptoUtils.h"
 
+
+
 @implementation ViewController
 
 - (void)viewDidLoad {
@@ -33,13 +35,22 @@
     }
     
     NSLog(@"准备加密的消息: '%@'", message);
-    
-    NSData *encryptedData = [CryptoUtils aesEncrypt:message key:@"secretkey1234567"];
+    static NSString * const kPublicKeyPEM =
+    @"-----BEGIN PUBLIC KEY-----\n"
+    @"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjcaef5sn74xQYcAqBjZc\n"
+    @"FJebfDHWQMVRS90mTE8NaQu4iZmjMFSBvnx5gvB5OgjYsFDNd8ZBCxnssWg299Ks\n"
+    @"0q+X5g9GCZxiD6oN93H9rkS5Xn+7+QaTaVpD48fmceH4JUI1B4eTMgWQym8/HgOY\n"
+    @"pbLPNtTm+R2kJERcCC0SBcn2FKOswDGfOAs7WqpwbhSQMPndYB1Ul45TpQdFz8hB\n"
+    @"rYFvnzElmpvamcA3IAv84MLUhOxg5ZGEW3SFVf9eGs6B+7tQoOAsL++lXNl8t23p\n"
+    @"+ThmRZdsACszQXYXYRHvaTMCQ68sXSuIxSJIrE1akoXN8t0VhXfV2PjY+ssoWwAq\n"
+    @"2QIDAQAB\n"
+    @"-----END PUBLIC KEY-----";
+    NSData *encryptedData = [CryptoUtils hybridEncrypt:message publicKeyPEM:kPublicKeyPEM];
         if (encryptedData) {
             NSLog(@"加密后总长度 (IV + 密文): %lu 字节", (unsigned long)encryptedData.length);
             
             // 发送
-            [self sendPostRequestWithData:encryptedData url:@"http://192.168.0.104:5028/aes"];
+            [self sendPostRequestWithData:encryptedData url:@"http://192.168.0.104:5028/hybrid"];
         } else {
             NSLog(@"加密失败，不发送");
         }

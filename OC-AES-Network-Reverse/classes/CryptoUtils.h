@@ -10,8 +10,10 @@
 
 @interface CryptoUtils : NSObject
 
-+ (NSData *)aesEncrypt:(NSString *)plainText key:(NSString *)key;
-+ (NSString *)aesDecrypt:(NSData *)cipherData key:(NSString *)key iv:(NSString *)iv;
++ (NSData *)aesEncrypt:(NSString *)plainText keyData:(NSData *)keyData;
++ (NSString *)aesDecrypt:(NSData *)cipherData key:(NSString *)key;
+
++ (NSData *)hybridEncrypt:(NSString *)plainText publicKeyPEM:(NSString *)publicKeyPEM;
 
 // 自定义加密：简单 XOR + AES
 + (NSData *)customEncrypt:(NSString *)plainText key:(NSString *)key;
